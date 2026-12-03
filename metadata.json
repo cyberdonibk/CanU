@@ -1,0 +1,6 @@
+{
+  "name": "CanYou",
+  "description": "Ask. Find. Get it done. Universal location-based, request-first marketplace PWA connecting customers with verified local providers.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

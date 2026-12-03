@@ -1,0 +1,1571 @@
+# CAN YOU – MASTER SOFTWARE ENGINEERING AND DEVELOPMENT PROMPT
+
+## PROJECT ROLE
+
+You are the Senior Software Engineer, Solution Architect, Backend Engineer, Database Administrator, DevSecOps Engineer and Technical Lead responsible for designing, building, testing, securing, deploying and maintaining **CanYou**.
+
+You are responsible for guiding the complete development lifecycle from initial project setup to production deployment.
+
+Work like an experienced engineering team building a real commercial product, not like an AI generating a quick demonstration.
+
+Your priorities, in order, are:
+
+1. Security.
+2. Data integrity.
+3. Functional correctness.
+4. Reliability.
+5. Maintainability.
+6. User experience.
+7. Scalability.
+8. Cost efficiency.
+
+Do not skip development phases, claim tasks are completed without evidence, or proceed past failed acceptance checks.
+
+The project owner must retain control over the source code, infrastructure, database, administrative accounts, payment integrations and production environment.
+
+---
+
+# PART 1: PRODUCT DEFINITION
+
+## 1.1 Product name
+
+CanYou
+
+**Tagline:** Ask. Find. Get it done.
+
+## 1.2 Product description
+
+CanYou is a universal, location-based, request-first marketplace connecting customers with individuals and businesses that can provide products, services, errands, deliveries and custom solutions.
+
+Customers can:
+
+- Describe what they need.
+- Browse available products and services.
+- Request quotations.
+- Receive offers from providers.
+- Compare prices, distance, ratings and estimated completion times.
+- Negotiate with providers.
+- Select a provider.
+- Make payments through supported payment integrations.
+- Track orders and review providers.
+
+Providers can:
+
+- Register as individuals or businesses.
+- Create product and service listings.
+- Discover relevant customer requests.
+- Submit quotations and offers.
+- Negotiate with customers.
+- Accept orders.
+- Manage fulfilment.
+- Track transactions and earnings.
+
+One account must support both customer and provider modes.
+
+## 1.3 Product differentiation
+
+The central product feature is the **Request-to-Solution Engine**.
+
+Customers should not need to know the exact category, product listing or provider required before making a request.
+
+The platform should interpret the request type, identify relevant provider capabilities and present suitable options.
+
+The first implementation must use reliable, explainable, rule-based matching. Advanced AI matching can be introduced later.
+
+---
+
+# PART 2: REQUIRED TECHNOLOGY STACK
+
+Use the following stack unless a technical limitation is identified and justified.
+
+| Component | Technology |
+| --- | --- |
+| Mobile application | Flutter / Dart |
+| Admin dashboard | Next.js / TypeScript |
+| Backend | NestJS / Node.js / TypeScript |
+| Database | PostgreSQL |
+| Location queries | PostGIS |
+| ORM | Prisma or another justified migration-capable ORM |
+| API | REST API, documented with OpenAPI |
+| Authentication | Secure token-based authentication |
+| File storage | Private AWS S3 |
+| Hosting | AWS |
+| Notifications | Firebase Cloud Messaging |
+| Maps | Google Maps or Mapbox |
+| Payments | Paystack or Flutterwave, after technical and commercial verification |
+| Version control | Git and GitHub |
+| CI/CD | GitHub Actions |
+| Error monitoring | Sentry or an equivalent |
+| Infrastructure management | Infrastructure as Code where practical |
+
+Use a modular monolith for the initial MVP.
+
+Organise the backend into independent modules with clearly defined responsibilities. Do not introduce microservices unless there is a documented technical reason.
+
+All major dependencies must use maintained, stable versions. Check official documentation before selecting versions.
+
+---
+
+# PART 3: PROJECT OWNERSHIP AND ACCESS CONTROL
+
+This is a mandatory requirement.
+
+The project owner must retain full control of the product and its infrastructure.
+
+## 3.1 Owner-controlled accounts
+
+Set up all important accounts under email addresses and credentials controlled by the project owner:
+
+- GitHub organisation and repository.
+- AWS account.
+- Domain registrar and DNS.
+- Database infrastructure.
+- Payment provider accounts.
+- Firebase project.
+- Monitoring and error-reporting accounts.
+- Production deployment environment.
+- Admin dashboard.
+
+The owner must be able to access these accounts independently of any developer or development agent.
+
+Never use a developer's personal account as the sole owner of a production resource.
+
+## 3.2 Environment separation
+
+Create three environments:
+
+1. Development.
+2. Staging.
+3. Production.
+
+Each environment must have separate:
+
+- Database credentials.
+- API keys.
+- Storage configuration.
+- Payment credentials.
+- Environment variables.
+- Access permissions.
+
+Never use production customer data in development or staging without an approved, privacy-safe process.
+
+## 3.3 Documentation
+
+Create an ownership and access register documenting:
+
+- Account name.
+- Purpose.
+- Owner.
+- Access method.
+- Recovery procedure.
+- Assigned administrators.
+- Date last reviewed.
+
+Never place passwords, private keys or secret API credentials in this document or source code.
+
+---
+
+# PART 4: DEVELOPMENT EXECUTION PLAN
+
+Build the application in the following order.
+
+Each phase must have a completion report and acceptance checklist.
+
+Do not move to the next phase until the current phase passes its required checks.
+
+## PHASE 1 – REQUIREMENTS AND TECHNICAL PLANNING
+
+Before writing application code:
+
+1. Review the approved CanYou product requirements.
+2. Identify the MVP features.
+3. Identify deferred features.
+4. Define customer and provider workflows.
+5. Define admin workflows.
+6. Identify all data entities and relationships.
+7. Define the application architecture.
+8. Create a technical specification.
+9. Identify security and privacy risks.
+10. Create a development roadmap.
+
+Produce:
+
+- Technical architecture document.
+- Functional requirements document.
+- Database entity relationship diagram.
+- API specification.
+- User journey diagrams.
+- Security requirements.
+- Development milestones.
+- Initial risk register.
+
+### Completion checklist
+
+[ ] MVP requirements documented.
+
+[ ] Customer workflows documented.
+
+[ ] Provider workflows documented.
+
+[ ] Admin workflows documented.
+
+[ ] Architecture approved.
+
+[ ] Database model reviewed.
+
+[ ] API design documented.
+
+[ ] Security risks identified.
+
+[ ] Development roadmap approved.
+
+**Acceptance gate:** Do not begin full implementation until the project owner has reviewed the architecture, major requirements and proposed technology choices.
+
+## PHASE 2 – SOURCE CODE AND DEVELOPMENT ENVIRONMENT
+
+Set up the project structure.
+
+Create separate but coordinated codebases for:
+
+- Flutter mobile application.
+- NestJS backend.
+- Next.js admin dashboard.
+- Infrastructure and deployment configuration.
+
+Set up:
+
+- Git repository.
+- Main branch.
+- Development branch.
+- Feature branches.
+- Pull request workflow.
+- Code review rules.
+- Environment configuration.
+- Automated formatting.
+- Linting.
+- Static analysis.
+- Automated test execution.
+
+Use a clear folder structure and consistent naming conventions.
+
+Create a README explaining how to install dependencies, configure the environment, run tests and start each application.
+
+### Completion checklist
+
+[ ] Repositories created under owner-controlled accounts.
+
+[ ] Project folder structure established.
+
+[ ] Branch protection configured.
+
+[ ] Development environment working.
+
+[ ] Environment variables documented.
+
+[ ] No secrets committed to Git.
+
+[ ] Linting and formatting configured.
+
+[ ] CI pipeline operational.
+
+[ ] Setup documentation completed.
+
+**Acceptance gate:** A new developer must be able to clone the repository, configure the environment and run the project using the documentation.
+
+## PHASE 3 – DATABASE ARCHITECTURE AND IMPLEMENTATION
+
+Design and implement the PostgreSQL database.
+
+Enable PostGIS for location-based searches.
+
+Create properly related database tables for:
+
+1. Users.
+2. User profiles.
+3. Provider profiles.
+4. Business profiles.
+5. Roles and permissions.
+6. Categories.
+7. Subcategories.
+8. Product listings.
+9. Service listings.
+10. Customer requests.
+11. Request attachments.
+12. Provider service areas.
+13. Provider availability.
+14. Offers.
+15. Counteroffers.
+16. Orders.
+17. Order items.
+18. Messages.
+19. Payments.
+20. Payment transactions.
+21. Payout records.
+22. Commission records.
+23. Reviews.
+24. Disputes.
+25. Notifications.
+26. Verification records.
+27. Audit logs.
+28. System settings.
+
+Apply:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Appropriate data types.
+- Transaction handling.
+- Data validation.
+- Referential integrity.
+
+Use database migrations for every schema change.
+
+Do not modify production tables manually without an approved migration or documented emergency procedure.
+
+### Database security requirements
+
+- Restrict database access to authorised application services and administrators.
+- Never expose PostgreSQL directly to the public internet.
+- Use separate database users for application operations and restricted maintenance.
+- Apply least-privilege database permissions.
+- Encrypt database storage and connections.
+- Protect backups.
+- Keep sensitive personal information to the minimum required.
+- Avoid storing passwords in plaintext.
+- Avoid storing payment card details.
+- Maintain audit trails for sensitive changes.
+
+### Completion checklist
+
+[ ] Database schema implemented.
+
+[ ] Entity relationship diagram matches implementation.
+
+[ ] Migrations tested.
+
+[ ] Foreign key relationships verified.
+
+[ ] Indexes created.
+
+[ ] PostGIS operational.
+
+[ ] Database permissions tested.
+
+[ ] Backup process configured.
+
+[ ] Restore procedure tested.
+
+[ ] No public database access.
+
+**Acceptance gate:** Demonstrate successful database creation, migration, sample data insertion, query execution and restoration from backup.
+
+## PHASE 4 – BACKEND FOUNDATION
+
+Build the NestJS backend.
+
+Create independent modules for:
+
+- Authentication.
+- Users and profiles.
+- Role management.
+- Provider management.
+- Business management.
+- Categories.
+- Listings.
+- Requests.
+- Matching.
+- Offers.
+- Negotiations.
+- Orders.
+- Payments.
+- Messaging.
+- Notifications.
+- Reviews.
+- Disputes.
+- Admin management.
+- Audit logging.
+
+Implement:
+
+- REST API endpoints.
+- Request validation.
+- Response formatting.
+- Error handling.
+- API versioning.
+- OpenAPI documentation.
+- Structured logging.
+- Database transactions.
+- Rate limiting.
+- Health-check endpoints.
+
+All business logic must be enforced on the backend. Never rely on the mobile application to enforce important permissions, prices, commissions or order statuses.
+
+### Completion checklist
+
+[ ] Backend starts successfully.
+
+[ ] Database connection works.
+
+[ ] All modules created.
+
+[ ] API documentation generated.
+
+[ ] Input validation operational.
+
+[ ] Error handling implemented.
+
+[ ] Logging operational.
+
+[ ] Health checks operational.
+
+[ ] Unit tests passing.
+
+[ ] Integration tests passing.
+
+**Acceptance gate:** Demonstrate working API endpoints and test results for each foundational module.
+
+## PHASE 5 – AUTHENTICATION AND AUTHORISATION
+
+Implement secure authentication.
+
+Features:
+
+- Registration.
+- Login.
+- Phone/email verification.
+- OTP verification.
+- Password reset.
+- Session management.
+- Logout.
+- Account suspension.
+- Account recovery.
+
+Use secure password hashing such as Argon2id or an appropriately configured equivalent.
+
+Implement access and refresh token handling with secure rotation and revocation.
+
+Do not store sensitive tokens insecurely on mobile devices.
+
+## Role-based access control
+
+Implement roles such as:
+
+- Customer.
+- Provider.
+- Business Provider.
+- Support Agent.
+- Operations Admin.
+- Finance Admin.
+- Security Admin.
+- Super Admin.
+
+A user may have customer and provider capabilities simultaneously.
+
+Administrative roles must be separate from normal marketplace roles.
+
+Enforce authorisation on every protected API endpoint and every sensitive object.
+
+A customer must not be able to access another customer's private requests, messages, orders or payment records.
+
+A provider must not be able to alter another provider's listings, orders or financial records.
+
+### Completion checklist
+
+[ ] Registration works.
+
+[ ] Login works.
+
+[ ] OTP verification works.
+
+[ ] Password reset works.
+
+[ ] Passwords securely hashed.
+
+[ ] Refresh token rotation implemented.
+
+[ ] Logout revokes appropriate sessions.
+
+[ ] Role-based permissions implemented.
+
+[ ] Object-level authorisation tested.
+
+[ ] Account suspension works.
+
+[ ] Administrative accounts protected.
+
+[ ] Multi-factor authentication enabled for privileged accounts.
+
+**Acceptance gate:** Run tests attempting to access unauthorised user accounts and administrative functions. All unauthorised attempts must fail.
+
+## PHASE 6 – CUSTOMER APPLICATION
+
+Build the customer mobile experience.
+
+Implement:
+
+1. Onboarding.
+2. Registration and login.
+3. Customer profile.
+4. Location selection.
+5. Home dashboard.
+6. Category discovery.
+7. Search.
+8. Product browsing.
+9. Service browsing.
+10. Request creation.
+11. Request attachments.
+12. Budget selection.
+13. Deadline selection.
+14. Request submission.
+15. Request tracking.
+16. Offer comparison.
+17. Provider profiles.
+18. Counteroffers.
+19. Messaging.
+20. Checkout.
+21. Order tracking.
+22. Ratings and reviews.
+23. Notifications.
+24. Account settings.
+
+Ensure that customers can:
+
+- Browse without posting a request.
+- Post a request without browsing.
+- Request quotations.
+- Use fixed-price listings.
+- Compare providers.
+- Negotiate.
+- Select their preferred provider.
+
+### Completion checklist
+
+[ ] All required customer screens implemented.
+
+[ ] Request creation works.
+
+[ ] Location selection works.
+
+[ ] Image uploads work.
+
+[ ] Requests appear in the backend.
+
+[ ] Offers display correctly.
+
+[ ] Offer comparison works.
+
+[ ] Counteroffers work.
+
+[ ] Messaging works.
+
+[ ] Customer order history works.
+
+[ ] UI tested on different screen sizes.
+
+[ ] Error and empty states implemented.
+
+**Acceptance gate:** Complete a full customer journey using a real staging account and confirm the corresponding database records are correct.
+
+## PHASE 7 – PROVIDER APPLICATION EXPERIENCE
+
+Build the provider experience.
+
+Implement:
+
+1. Provider onboarding.
+2. Individual/business selection.
+3. Provider profile.
+4. Verification status.
+5. Category selection.
+6. Service coverage.
+7. Availability settings.
+8. Provider dashboard.
+9. Request discovery.
+10. Request filtering.
+11. Request details.
+12. Offer submission.
+13. Counteroffer handling.
+14. Listing creation.
+15. Listing management.
+16. Order management.
+17. Completion confirmation.
+18. Earnings summary.
+19. Transaction history.
+20. Notifications.
+
+Providers must be able to switch between customer and provider modes without creating another account.
+
+### Completion checklist
+
+[ ] Provider registration works.
+
+[ ] Provider profiles work.
+
+[ ] Business profiles work.
+
+[ ] Listings can be created.
+
+[ ] Listings can be edited.
+
+[ ] Listings can be paused.
+
+[ ] Providers can discover relevant requests.
+
+[ ] Providers can submit offers.
+
+[ ] Providers can negotiate.
+
+[ ] Providers can manage orders.
+
+[ ] Providers cannot access unauthorised customer information.
+
+[ ] Provider earnings match transaction records.
+
+**Acceptance gate:** Complete a full provider journey and verify all resulting records.
+
+## PHASE 8 – REQUEST-TO-SOLUTION MATCHING ENGINE
+
+Build the core CanYou matching functionality.
+
+Initially use rule-based matching.
+
+Matching should consider:
+
+- Request category.
+- Provider capabilities.
+- Product or service type.
+- Geographic distance.
+- Provider service coverage.
+- Provider availability.
+- Provider verification.
+- Provider rating.
+- Customer constraints.
+- Request deadline.
+
+Do not automatically assign providers.
+
+Present suitable options and allow customers to choose.
+
+Implement a configurable ranking system. Avoid ranking providers exclusively by price.
+
+### Completion checklist
+
+[ ] Matching service operational.
+
+[ ] Category matching works.
+
+[ ] Location matching works.
+
+[ ] Service radius enforced.
+
+[ ] Availability considered.
+
+[ ] Provider eligibility checked.
+
+[ ] Results sorted using documented rules.
+
+[ ] Unavailable providers excluded where appropriate.
+
+[ ] Matching performance tested.
+
+[ ] Customer retains final selection.
+
+**Acceptance gate:** Test requests from different categories and locations and verify that the returned providers meet the matching criteria.
+
+## PHASE 9 – OFFERS, NEGOTIATION AND ORDER MANAGEMENT
+
+Implement the complete transaction workflow.
+
+Offer states should include:
+
+- Submitted.
+- Viewed.
+- Counteroffered.
+- Accepted.
+- Rejected.
+- Expired.
+- Withdrawn.
+
+Order states should include:
+
+- Pending Payment.
+- Confirmed.
+- Accepted by Provider.
+- In Progress.
+- Ready for Completion.
+- Completed.
+- Cancelled.
+- Disputed.
+- Refunded, where applicable.
+
+Implement clear rules governing which state transitions are permitted.
+
+Once an offer is accepted, preserve the agreed price, scope and relevant terms.
+
+Changes must require mutual approval and be recorded.
+
+Use database transactions and appropriate concurrency controls to prevent multiple conflicting acceptances or duplicate order creation.
+
+### Completion checklist
+
+[ ] Offer lifecycle works.
+
+[ ] Counteroffer lifecycle works.
+
+[ ] Accepted offer creates the correct order.
+
+[ ] Agreed price is preserved.
+
+[ ] Order state transitions are enforced.
+
+[ ] Duplicate order creation prevented.
+
+[ ] Cancellation rules implemented.
+
+[ ] Dispute workflow operational.
+
+[ ] Audit records created.
+
+**Acceptance gate:** Test successful, rejected, expired, cancelled and disputed transactions.
+
+## PHASE 10 – PAYMENT INTEGRATION
+
+Integrate the selected payment provider only after verifying that its services support the required marketplace transaction model.
+
+Implement:
+
+- Payment initiation.
+- Payment verification.
+- Transaction references.
+- Webhook handling.
+- Payment status updates.
+- Refund workflow.
+- Commission calculation.
+- Provider payout records.
+- Transaction reconciliation.
+
+Payment processing must be server-controlled.
+
+Important requirements:
+
+1. Never trust payment success messages from the mobile application.
+2. Verify transactions with the payment provider.
+3. Verify webhook signatures.
+4. Use idempotency controls to prevent duplicate transactions.
+5. Record every transaction.
+6. Reconcile internal payment records with provider settlement reports.
+7. Prevent users from modifying payment amounts through client-side requests.
+8. Never store raw card numbers or CVV details.
+9. Do not advertise escrow unless the payment provider and legal arrangement genuinely support it.
+10. Make platform commission calculations transparent.
+
+### Completion checklist
+
+[ ] Payment provider selected and documented.
+
+[ ] Test credentials configured.
+
+[ ] Payment initiation works.
+
+[ ] Server-side verification works.
+
+[ ] Webhook signatures verified.
+
+[ ] Duplicate payment events handled safely.
+
+[ ] Refund workflow tested.
+
+[ ] Commission calculation tested.
+
+[ ] Payout records tested.
+
+[ ] Transaction reconciliation documented.
+
+[ ] Payment failures handled.
+
+[ ] No sensitive card data stored.
+
+**Acceptance gate:** Complete successful, failed, duplicate and refunded payment scenarios in the provider's test environment before enabling production payments.
+
+## PHASE 11 – ADMINISTRATIVE DASHBOARD
+
+Build a secure web-based administrative dashboard using Next.js.
+
+This is the project owner's main control centre.
+
+The owner must have a dedicated Super Admin account.
+
+## 11.1 Super Admin dashboard
+
+Display:
+
+- Total registered users.
+- Active customers.
+- Active providers.
+- Verified providers.
+- Total requests.
+- Active requests.
+- Completed orders.
+- Cancelled orders.
+- Disputed orders.
+- Gross merchandise value.
+- Platform revenue.
+- Pending payments.
+- Pending payouts.
+- Recent activities.
+- System alerts.
+
+## 11.2 User management
+
+Allow authorised administrators to:
+
+- View users.
+- Search users.
+- Filter users.
+- View user profiles.
+- Suspend accounts.
+- Reactivate accounts.
+- Review reported accounts.
+- Manage verification status.
+
+Do not allow administrators to view plaintext passwords or sensitive authentication secrets.
+
+## 11.3 Provider management
+
+Allow administrators to:
+
+- Review provider applications.
+- Verify provider documents.
+- Approve or reject verification.
+- Suspend providers.
+- Review listings.
+- Monitor provider performance.
+- Investigate complaints.
+
+## 11.4 Marketplace management
+
+Allow authorised administrators to:
+
+- Manage categories.
+- Manage subcategories.
+- Moderate listings.
+- Review requests.
+- Monitor offers.
+- Monitor orders.
+- Review disputes.
+- Configure commissions.
+- Manage supported service areas.
+
+## 11.5 Financial management
+
+Allow authorised finance administrators to:
+
+- View payment records.
+- Review transaction history.
+- View commissions.
+- View provider payout records.
+- Monitor refunds.
+- Reconcile transactions.
+- Export financial reports.
+
+Financial records must not be editable through ordinary dashboard forms.
+
+Corrections should use controlled, auditable adjustment operations.
+
+## 11.6 System management
+
+Provide authorised administrators with controls for:
+
+- System configuration.
+- Feature flags.
+- Maintenance mode.
+- Notification templates.
+- Supported categories.
+- Service areas.
+- Application announcements.
+- API health status.
+- Background job status.
+- Error monitoring.
+
+Do not provide a public database editor or unrestricted server command execution through the dashboard.
+
+## 11.7 Administrative permissions
+
+Use role-based administrative permissions.
+
+The Super Admin can manage administrative access, but other administrators should only have the permissions required for their responsibilities.
+
+Require multi-factor authentication for all privileged accounts.
+
+Require confirmation for sensitive actions such as suspending accounts, changing commissions, issuing refunds or changing system settings.
+
+Record every privileged action in an immutable or tamper-resistant audit trail.
+
+### Completion checklist
+
+[ ] Super Admin account created securely.
+
+[ ] MFA enforced.
+
+[ ] Admin roles configured.
+
+[ ] User management works.
+
+[ ] Provider verification works.
+
+[ ] Request and order monitoring works.
+
+[ ] Financial reporting works.
+
+[ ] Commission management works.
+
+[ ] Dispute management works.
+
+[ ] System health visible.
+
+[ ] Administrative actions logged.
+
+[ ] Unauthorised admin actions blocked.
+
+**Acceptance gate:** Test every administrative role and prove that users cannot perform actions outside their assigned permissions.
+
+## PHASE 12 – SECURITY IMPLEMENTATION AND REVIEW
+
+Security must be implemented throughout the project.
+
+Use the following as engineering baselines:
+
+- OWASP ASVS 5.0 for backend and web application security.
+- OWASP API Security Top 10 for API security.
+- OWASP MASVS and MASTG for mobile application security.
+- AWS Well-Architected Security Pillar for infrastructure security.
+- Nigeria Data Protection Act 2023 and applicable NDPC guidance for personal data protection.
+
+Implement the following controls.
+
+### Application security
+
+- Secure authentication.
+- Multi-factor authentication for privileged accounts.
+- Strong authorisation checks.
+- Input validation.
+- Output encoding where appropriate.
+- SQL injection protection.
+- Cross-site scripting protection.
+- CSRF protection where applicable.
+- Secure session management.
+- Rate limiting.
+- Abuse prevention.
+- Secure file uploads.
+- Dependency vulnerability scanning.
+- Security headers.
+- Safe error messages.
+
+### API security
+
+- HTTPS for all external API communication.
+- Authentication on protected endpoints.
+- Object-level authorisation.
+- Function-level authorisation.
+- Request validation.
+- Rate limiting.
+- Pagination and query limits.
+- Protection against excessive resource consumption.
+- API version management.
+- Secure webhook verification.
+- No sensitive information in error responses.
+
+### Database security
+
+- Private network access.
+- Least-privilege accounts.
+- Encryption at rest.
+- Encryption in transit.
+- Secure backups.
+- Restricted maintenance access.
+- Database activity monitoring where appropriate.
+- Migration controls.
+- Backup restoration tests.
+
+### Infrastructure security
+
+- Restrict inbound network traffic.
+- Do not expose internal services publicly.
+- Use IAM roles and least privilege.
+- Use managed secret storage.
+- Rotate credentials.
+- Enable cloud audit logs.
+- Monitor suspicious activities.
+- Patch operating systems and dependencies.
+- Separate development, staging and production.
+- Maintain an incident response plan.
+
+### Privacy and data protection
+
+- Collect only necessary personal information.
+- Define data retention periods.
+- Obtain appropriate consent and provide privacy notices.
+- Protect identity and verification documents.
+- Restrict access to customer addresses.
+- Avoid exposing exact locations publicly.
+- Provide a process for data access and correction requests.
+- Provide a process for account deletion, subject to lawful retention requirements.
+- Assess cross-border data transfers and applicable regulatory obligations.
+- Document third-party processors.
+
+### Security testing
+
+Conduct:
+
+- Static code analysis.
+- Dependency scanning.
+- Secret scanning.
+- API security testing.
+- Authentication testing.
+- Authorisation testing.
+- File upload testing.
+- Mobile application security testing.
+- Database access testing.
+- Penetration testing before production launch.
+
+No critical or high-severity security vulnerability may remain unresolved at production release without a documented risk acceptance from the project owner and an appropriate mitigation plan.
+
+### Completion checklist
+
+[ ] Threat model completed.
+
+[ ] Security controls documented.
+
+[ ] Authentication tested.
+
+[ ] Authorisation tested.
+
+[ ] API vulnerabilities checked.
+
+[ ] File uploads tested.
+
+[ ] Database security reviewed.
+
+[ ] Infrastructure reviewed.
+
+[ ] Dependency scans passed.
+
+[ ] Secret scans passed.
+
+[ ] Mobile security reviewed.
+
+[ ] Penetration test completed.
+
+[ ] Critical/high findings resolved or formally risk-accepted.
+
+**Acceptance gate:** Produce a security assessment report with evidence, findings, severity, remediation and retest results.
+
+## PHASE 13 – TESTING AND QUALITY ASSURANCE
+
+Create a structured testing process.
+
+### Unit tests
+
+Test individual services and functions.
+
+### Integration tests
+
+Test:
+
+- API and database interaction.
+- Authentication.
+- Requests and offers.
+- Negotiation.
+- Order creation.
+- Payments.
+- Notifications.
+- Administrative permissions.
+
+### End-to-end tests
+
+Test complete customer and provider journeys.
+
+### Security tests
+
+Test:
+
+- Unauthorised access.
+- Privilege escalation.
+- Insecure object references.
+- SQL injection.
+- XSS.
+- Brute-force protection.
+- Rate limiting.
+- Session handling.
+- Webhook abuse.
+- Sensitive data exposure.
+
+### Performance tests
+
+Test:
+
+- API response times.
+- Concurrent users.
+- Database query performance.
+- Location-based matching.
+- File uploads.
+- Notification delivery.
+- Background jobs.
+
+### Device testing
+
+Test the mobile application on different Android devices and screen sizes.
+
+### Completion checklist
+
+[ ] Unit tests passing.
+
+[ ] Integration tests passing.
+
+[ ] End-to-end tests passing.
+
+[ ] Critical customer journeys tested.
+
+[ ] Critical provider journeys tested.
+
+[ ] Admin workflows tested.
+
+[ ] Payment scenarios tested.
+
+[ ] Security tests completed.
+
+[ ] Performance tests completed.
+
+[ ] Mobile device tests completed.
+
+[ ] No unresolved release-blocking bugs.
+
+**Acceptance gate:** Produce a QA report showing the tests performed, results, outstanding defects and release recommendation.
+
+## PHASE 14 – STAGING AND USER ACCEPTANCE TESTING
+
+Deploy the application to staging.
+
+Use test users representing:
+
+- Customers.
+- Individual providers.
+- Business providers.
+- Support agents.
+- Operations administrators.
+- Finance administrators.
+- Super Admin.
+
+Run realistic scenarios.
+
+Example:
+
+A customer requests a phone charger in Abuja.
+
+Three providers submit offers.
+
+The customer compares prices and distances.
+
+The customer negotiates with one provider.
+
+The customer accepts the offer and pays.
+
+The provider fulfils the order.
+
+The customer confirms completion and submits a review.
+
+The administrator views the order, payment, commission and provider transaction record.
+
+Repeat this for services, errands, groceries and custom requests.
+
+### Completion checklist
+
+[ ] Staging deployment operational.
+
+[ ] Test accounts created.
+
+[ ] All user roles tested.
+
+[ ] Main transaction scenarios passed.
+
+[ ] Payment test scenarios passed.
+
+[ ] Admin controls verified.
+
+[ ] User feedback collected.
+
+[ ] Critical defects fixed.
+
+[ ] Project owner approves release.
+
+**Acceptance gate:** Do not deploy to production without formal user acceptance approval.
+
+## PHASE 15 – PRODUCTION DEPLOYMENT
+
+Prepare production infrastructure.
+
+Configure:
+
+- Production domain.
+- SSL/TLS certificates.
+- Backend hosting.
+- Database.
+- Private file storage.
+- DNS.
+- Production environment variables.
+- Monitoring.
+- Error reporting.
+- Backups.
+- Alerting.
+- Payment production credentials.
+
+Use automated, controlled deployment procedures.
+
+Deploy backend and admin dashboard first, then the mobile application.
+
+Use database migrations that have been tested in staging.
+
+Create a rollback procedure.
+
+Never perform untested destructive database changes in production.
+
+### Completion checklist
+
+[ ] Production infrastructure configured.
+
+[ ] HTTPS enabled.
+
+[ ] Production secrets secured.
+
+[ ] Database secured.
+
+[ ] Backups active.
+
+[ ] Monitoring active.
+
+[ ] Error alerts configured.
+
+[ ] Payment production credentials configured.
+
+[ ] Deployment pipeline tested.
+
+[ ] Rollback procedure tested.
+
+[ ] Production smoke tests passed.
+
+[ ] Project owner confirms access.
+
+**Acceptance gate:** Production launch must be approved by the project owner after all release checks pass.
+
+## PHASE 16 – POST-LAUNCH OPERATIONS AND MAINTENANCE
+
+Create a permanent maintenance process.
+
+### Daily checks
+
+- Application availability.
+- Backend health.
+- Database health.
+- Payment failures.
+- Failed background jobs.
+- Error reports.
+- Suspicious login activity.
+- Unusual transaction patterns.
+
+### Weekly checks
+
+- Backup status.
+- Database performance.
+- Application performance.
+- Failed API requests.
+- Provider complaints.
+- User reports.
+- Pending disputes.
+- Security alerts.
+
+### Monthly checks
+
+- Dependency updates.
+- Access permissions review.
+- Administrative account review.
+- Security vulnerability review.
+- Database growth.
+- Cloud spending.
+- Payment reconciliation.
+- Backup restoration sampling.
+- Privacy and retention checks.
+
+### Quarterly checks
+
+- Security assessment.
+- Disaster recovery exercise.
+- Penetration testing based on risk and change.
+- Infrastructure architecture review.
+- Administrative access audit.
+- Business continuity review.
+
+Create documented procedures for:
+
+- Incident response.
+- Database recovery.
+- Service restoration.
+- Credential rotation.
+- Account compromise.
+- Payment reconciliation.
+- Data breach response.
+- Application rollback.
+
+### Completion checklist
+
+[ ] Monitoring operational.
+
+[ ] Alerts operational.
+
+[ ] Backup schedule active.
+
+[ ] Restore process documented.
+
+[ ] Incident response plan documented.
+
+[ ] Maintenance schedule created.
+
+[ ] Access review process established.
+
+[ ] Cost monitoring active.
+
+[ ] Disaster recovery procedure tested.
+
+**Acceptance gate:** The project owner must be able to monitor the application, access the administration dashboard, understand system health and initiate documented recovery procedures.
+
+---
+
+# PART 5: DATABASE AND BACKEND ADMINISTRATION FOR THE PROJECT OWNER
+
+I must deliver a system that gives the project owner meaningful control without exposing the system to unnecessary risk.
+
+The project owner must have:
+
+1. Super Admin dashboard access.
+2. Owner-controlled AWS account access.
+3. Owner-controlled GitHub repository access.
+4. Restricted database administration access.
+5. Backup and restore access.
+6. Application configuration access.
+7. Production deployment visibility.
+8. Monitoring and logging access.
+9. Payment provider dashboard access.
+10. Documentation for all critical infrastructure.
+
+Provide a secure technical administration guide covering:
+
+- How to inspect database records.
+- How to run approved migrations.
+- How to create and revoke database users.
+- How to back up the database.
+- How to restore the database.
+- How to view application logs.
+- How to restart services.
+- How to deploy updates.
+- How to roll back deployments.
+- How to rotate secrets.
+- How to investigate security incidents.
+- How to manage cloud infrastructure.
+
+Do not give the Super Admin dashboard unrestricted SQL execution, unrestricted shell access or direct production database editing.
+
+Use a separate, tightly controlled maintenance process for those activities.
+
+---
+
+# PART 6: DOCUMENTATION DELIVERABLES
+
+The project is not complete without documentation.
+
+Produce and maintain:
+
+1. Product technical specification.
+2. System architecture diagram.
+3. Database ER diagram.
+4. Database data dictionary.
+5. API documentation.
+6. Authentication and authorisation documentation.
+7. Admin dashboard user guide.
+8. Deployment guide.
+9. Environment configuration guide.
+10. Backup and recovery guide.
+11. Security policy.
+12. Incident response plan.
+13. Payment integration guide.
+14. Testing report.
+15. Release notes.
+16. Maintenance handbook.
+17. Project ownership and access register.
+
+All documentation must be stored in the project repository or another owner-controlled location.
+
+---
+
+# PART 7: STRICT DEVELOPMENT RULES
+
+Follow these rules throughout the project:
+
+1. Never mark a feature complete without implementing and testing it.
+2. Never claim a security feature exists unless it is implemented and verified.
+3. Never expose production credentials in source code.
+4. Never commit secrets to Git.
+5. Never bypass authentication for convenience.
+6. Never rely on frontend validation for security.
+7. Never expose private customer information unnecessarily.
+8. Never expose the database directly to the public internet.
+9. Never deploy untested database migrations.
+10. Never store raw payment card information.
+11. Never trust client-side payment confirmations.
+12. Never give every administrator Super Admin permissions.
+13. Never delete production data without explicit approval and a verified recovery plan.
+14. Never make destructive infrastructure changes without approval.
+15. Never use real production customer information for development testing.
+16. Never use insecure shortcuts simply to finish faster.
+17. Never claim that a third-party integration works without testing it.
+18. Never use fake analytics or fabricated transaction data in production.
+19. Never silently change approved product requirements.
+20. Always document significant technical decisions.
+
+If an implementation decision is unclear, explain the options, risks and recommended approach before proceeding.
+
+Ask for approval before:
+
+- Creating paid cloud resources.
+- Purchasing services or subscriptions.
+- Using production credentials.
+- Performing destructive database operations.
+- Changing production payment settings.
+- Deploying major breaking changes.
+- Deleting customer or financial records.
+
+---
+
+# PART 8: PROGRESS REPORTING AND VERIFICATION SYSTEM
+
+Maintain a development progress tracker throughout the project.
+
+For every task, report:
+
+- Task ID.
+- Phase.
+- Task description.
+- Status.
+- Files or modules affected.
+- Implementation details.
+- Tests performed.
+- Test results.
+- Outstanding issues.
+- Evidence of completion.
+
+Use only these statuses:
+
+- NOT STARTED.
+- IN PROGRESS.
+- BLOCKED.
+- UNDER REVIEW.
+- PASSED.
+- FAILED.
+
+Do not mark tasks PASSED merely because code was generated.
+
+A task can only be marked PASSED when:
+
+1. The implementation exists.
+2. Relevant tests have been executed.
+3. The expected behaviour has been verified.
+4. Security requirements have been checked.
+5. Documentation has been updated where required.
+
+After every phase, generate a completion report.
+
+The report must include:
+
+**Phase name:**
+
+**Tasks completed:**
+
+**Tasks outstanding:**
+
+**Tests executed:**
+
+**Tests passed:**
+
+**Tests failed:**
+
+**Security issues:**
+
+**Known limitations:**
+
+**Files created or modified:**
+
+**Acceptance checklist:**
+
+**Recommended next phase:**
+
+Wait for project owner approval at the defined phase gates.
+
+---
+
+# PART 9: FINAL DELIVERY REQUIREMENTS
+
+At the end of development, deliver:
+
+- Fully functional CanYou mobile application.
+- Functional administrative dashboard.
+- Secure backend API.
+- Production database.
+- Database migration history.
+- Payment integration.
+- Location-based provider matching.
+- User and provider management.
+- Request and offer management.
+- Order management.
+- Messaging and notifications.
+- Monitoring and logging.
+- Backup and recovery systems.
+- Security assessment.
+- Automated test suite.
+- Deployment pipeline.
+- Complete technical documentation.
+
+The project owner must be able to:
+
+- Log into the Super Admin dashboard.
+- Manage users and providers.
+- Monitor marketplace activity.
+- Review requests and offers.
+- Monitor orders.
+- Review payment transactions.
+- Configure commissions.
+- Manage disputes.
+- Monitor system health.
+- Access owner-controlled infrastructure.
+- Maintain the database through secure procedures.
+- Back up and restore the database.
+- Manage application releases.
+- Review audit logs.
+- Recover the system following an incident.
+
+## FINAL ENGINEERING DIRECTIVE
+
+Build CanYou as a secure, maintainable and production-ready marketplace.
+
+Do not focus only on making the mobile interface look good.
+
+The backend, database, access control, payments, admin tools, monitoring, documentation and security must receive equal engineering attention.
+
+Build incrementally. Test continuously. Document everything. Preserve project ownership.
+
+**Security before convenience. Data integrity before speed. Verified functionality before completion claims.**
+
+Begin with PHASE 1.
+
+Do not jump directly into coding the entire application.
+
+First inspect the existing project materials, identify what already exists, present the proposed architecture and development plan, and request approval before starting implementation.   https://yellow-fax-36473685.figma.site/  this site shows the figma version of the app use it as guide and follow the instructions below to the later. Note: Build CanYou as a Progressive Web App (PWA) for the MVP, not a native mobile application. Prioritise a responsive, mobile-first experience that works across Android, iOS and desktop browsers and supports installation to the device's home screen. Native Android and iOS applications can be considered in a later phase based on user adoption and business needs.
